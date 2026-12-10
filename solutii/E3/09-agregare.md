@@ -48,4 +48,4 @@ Observații:
 - `100.0 * …` forțează împărțirea cu zecimale. `100 * 3 / 4` între numere întregi ar da 75, dar `100 * 7 / 8` ar da 87 în loc de 87,5.
 - La interogarea 9, `count(t.id)` (nu `count(*)`) dă 0 pentru medicul fără tratamente. `count(*)` ar număra rândul produs de `LEFT JOIN`.
 - `count(DISTINCT t.pacient_id)` numără pacienții o singură dată: Popescu a prescris 3 tratamente, dar pentru 2 pacienți.
-- Interogarea 6 comună (pacienții cu cel puțin 3 alarme) întoarce deocamdată 0 rânduri. După lucrarea 12, în varianta E3, episodul de criză al pacientului 1 îl aduce pe primul loc.
+- Interogarea 6 comună (pacienții cu cel puțin 3 alarme) întoarce deocamdată 0 rânduri. După lucrarea 12, în varianta E3, episodul de criză al pacientei 2 (Rusu Elena) îi adaugă 8 alarme consecutive de puls.
