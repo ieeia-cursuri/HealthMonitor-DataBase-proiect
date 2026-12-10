@@ -21,7 +21,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-01` | Mediul de lucru (Docker, PostgreSQL, DBeaver, Git) | [01-mediul-de-lucru](docs/01-mediul-de-lucru.md) | publicată |
 | `etapa-02` | Analiza cerințelor și modelul entitate-asociere | [02-cerinte-model-ea](docs/02-cerinte-model-ea.md) | publicată |
 | `etapa-03` | Normalizarea și schema logică | [03-normalizare-schema-logica](docs/03-normalizare-schema-logica.md) | publicată |
-| `etapa-04` | Crearea tabelelor și constrângeri (DDL) | – | urmează |
+| `etapa-04` | Crearea tabelelor și constrângeri (DDL) | [04-tabele-constrangeri](docs/04-tabele-constrangeri.md) | publicată |
 | `etapa-05` | Popularea bazei de date (DML) | – | urmează |
 | `etapa-06` | Generarea măsurătorilor simulate | – | urmează |
 | `etapa-07` | Interogări simple: SELECT | – | urmează |

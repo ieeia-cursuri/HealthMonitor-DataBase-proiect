@@ -9,7 +9,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - [x] `etapa-01` – Mediul de lucru: `docker-compose.yml`, instalarea, primul tabel
 - [x] `etapa-02` – Cerințe și modelul E-A: `docs/cerinte.md`, `docs/model-ea.png`
 - [x] `etapa-03` – Normalizarea și schema logică: `docs/schema-logica.md`
-- [ ] `etapa-04` – DDL: `sql/01_schema.sql` + testele constrângerilor
+- [x] `etapa-04` – DDL: `sql/01_schema.sql` + testele constrângerilor
 - [ ] `etapa-05` – DML: `data/*.csv`, `sql/02_seed.sql`
 - [ ] `etapa-06` – Generatorul: `sql/03_generator.sql`
 - [ ] `etapa-07` – SELECT: `sql/interogari/07_select.sql`

@@ -2,7 +2,8 @@
 # Ruleaza testele proiectului (Windows / PowerShell).
 #   1. porneste un server PostgreSQL 18 gol, separat (containerul hm-test);
 #   2. ruleaza sql/NN_*.sql in ordine, de DOUA ori (scripturile trebuie
-#      sa poata fi rulate din nou fara erori);
+#      sa poata fi rulate din nou fara erori); fisierele NN_teste_*.sql
+#      (comenzi care trebuie sa esueze) sunt sarite;
 #   3. ruleaza interogarile din sql/interogari/ (trebuie sa nu dea erori);
 #   4. ruleaza testele din tests/general/ si tests/referinta/;
 #   5. opreste si sterge serverul de test.
@@ -47,7 +48,7 @@ try {
         if ($LASTEXITCODE -eq 0) { Write-Host "  [OK]   docker-compose.yml este valid" -ForegroundColor Green }
         else { Write-Host "  [ESEC] docker-compose.yml: $err" -ForegroundColor Red; $esecuri++ }
     }
-    $scripturi = @(Get-ChildItem sql -Filter "*.sql" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^\d\d_" } | Sort-Object Name)
+    $scripturi = @(Get-ChildItem sql -Filter "*.sql" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^\d\d_" -and $_.Name -notmatch "_teste" } | Sort-Object Name)
     foreach ($runda in 1, 2) {
         Write-Host "Scripturile din sql/ (rularea $runda din 2):"
         if ($scripturi.Count -eq 0) { Write-Host "  (inca nu exista scripturi)" }

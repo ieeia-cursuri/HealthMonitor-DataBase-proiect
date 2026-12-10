@@ -3,7 +3,7 @@
 # Ruleaza testele proiectului (Linux / macOS / Git Bash / GitHub Actions).
 # Face exact ce face tests/ruleaza.ps1:
 #   1. porneste un server PostgreSQL 18 gol, separat (containerul hm-test);
-#   2. ruleaza sql/NN_*.sql in ordine, de DOUA ori;
+#   2. ruleaza sql/NN_*.sql in ordine, de DOUA ori (fara NN_teste_*.sql);
 #   3. ruleaza interogarile din sql/interogari/;
 #   4. ruleaza testele din tests/general/ si tests/referinta/;
 #   5. opreste si sterge serverul de test.
@@ -56,7 +56,10 @@ if [ -f docker-compose.yml ]; then
 fi
 
 shopt -s nullglob
-SCRIPTURI=(sql/[0-9][0-9]_*.sql)
+SCRIPTURI=()
+for s in sql/[0-9][0-9]_*.sql; do
+  case "$s" in *_teste*) ;; *) SCRIPTURI+=("$s") ;; esac   # fisierele *_teste* contin comenzi care trebuie sa esueze
+done
 for runda in 1 2; do
   echo "Scripturile din sql/ (rularea $runda din 2):"
   [ ${#SCRIPTURI[@]} -eq 0 ] && echo "  (inca nu exista scripturi)"
