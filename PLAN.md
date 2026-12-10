@@ -13,7 +13,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - [x] `etapa-05` – DML: `data/*.csv`, `sql/02_seed.sql`
 - [x] `etapa-06` – Generatorul: `sql/03_generator.sql`
 - [x] `etapa-07` – SELECT: `sql/interogari/07_select.sql`
-- [ ] `etapa-08` – JOIN: `sql/interogari/08_join.sql`
+- [x] `etapa-08` – JOIN: `sql/interogari/08_join.sql`
 - [ ] `etapa-09` – Agregare: `sql/interogari/09_agregare.sql`
 - [ ] `etapa-10` – Subinterogări, CTE, view-uri: `sql/04_views.sql`, `sql/interogari/10_cte_view.sql`
 - [ ] `etapa-11` – Funcții fereastră: `sql/interogari/11_ferestre.sql`

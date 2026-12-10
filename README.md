@@ -25,7 +25,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-05` | Popularea bazei de date (DML) | [05-popularea-bazei](docs/05-popularea-bazei.md) | publicată |
 | `etapa-06` | Generarea măsurătorilor simulate | [06-generator-masuratori](docs/06-generator-masuratori.md) | publicată |
 | `etapa-07` | Interogări simple: SELECT | [07-interogari-select](docs/07-interogari-select.md) | publicată |
-| `etapa-08` | Interogări pe mai multe tabele: JOIN | – | urmează |
+| `etapa-08` | Interogări pe mai multe tabele: JOIN | [08-interogari-join](docs/08-interogari-join.md) | publicată |
 | `etapa-09` | Agregarea datelor de măsurare | – | urmează |
 | `etapa-10` | Subinterogări, CTE și view-uri | – | urmează |
 | `etapa-11` | Funcții fereastră pentru serii de timp | – | urmează |
