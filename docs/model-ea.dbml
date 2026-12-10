@@ -1,0 +1,82 @@
+// Modelul HealthMonitor DB, profilul cardiac (Lucrarea 2).
+// Se deschide pe https://dbdiagram.io (Import -> DBML) pentru a desena diagrama.
+// Tipurile de date si constrangerile exacte se stabilesc in Lucrarea 3.
+
+Table medici {
+  id integer [pk]
+  nume varchar
+  prenume varchar
+  specialitate varchar
+  email varchar [unique]
+  telefon varchar
+  creat_la timestamptz
+}
+
+Table pacienti {
+  id integer [pk]
+  cnp char(13) [unique]
+  nume varchar
+  prenume varchar
+  data_nasterii date
+  sex char(1)
+  telefon varchar
+  adresa varchar
+  medic_id integer [ref: > medici.id]          // N pacienti : 1 medic curant
+  creat_la timestamptz
+}
+
+Table parametri {
+  id integer [pk]
+  cod varchar [unique]
+  denumire varchar
+  unitate varchar
+  val_min_fizic numeric
+  val_max_fizic numeric
+  prag_min numeric
+  prag_max numeric
+}
+
+Table dispozitive {
+  id integer [pk]
+  serie varchar [unique]
+  model varchar
+  producator varchar
+  data_instalare date
+  pacient_id integer [null, ref: > pacienti.id]  // 0..1 pacient: NULL = in stoc
+  activ boolean
+}
+
+// relatia N:M dispozitiv - parametru devine tabel de legatura
+Table dispozitiv_parametri {
+  dispozitiv_id integer [ref: > dispozitive.id]
+  parametru_id integer [ref: > parametri.id]
+  indexes { (dispozitiv_id, parametru_id) [pk] }
+}
+
+Table masuratori {
+  id bigint [pk]
+  pacient_id integer [ref: > pacienti.id]
+  dispozitiv_id integer [ref: > dispozitive.id]
+  parametru_id integer [ref: > parametri.id]
+  valoare numeric
+  masurat_la timestamptz
+  inregistrat_la timestamptz
+}
+
+Table alarme {
+  id bigint [pk]
+  masuratoare_id bigint [unique, ref: - masuratori.id]   // 1 : 0..1
+  tip varchar
+  generata_la timestamptz
+  confirmata_de integer [null, ref: > medici.id]
+  confirmata_la timestamptz
+}
+
+Table consultatii {
+  id integer [pk]
+  pacient_id integer [ref: > pacienti.id]
+  medic_id integer [ref: > medici.id]
+  data_consultatie timestamptz
+  diagnostic varchar
+  observatii text
+}
