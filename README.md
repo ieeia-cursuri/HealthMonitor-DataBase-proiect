@@ -24,7 +24,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-04` | Crearea tabelelor și constrângeri (DDL) | [04-tabele-constrangeri](docs/04-tabele-constrangeri.md) | publicată |
 | `etapa-05` | Popularea bazei de date (DML) | [05-popularea-bazei](docs/05-popularea-bazei.md) | publicată |
 | `etapa-06` | Generarea măsurătorilor simulate | [06-generator-masuratori](docs/06-generator-masuratori.md) | publicată |
-| `etapa-07` | Interogări simple: SELECT | – | urmează |
+| `etapa-07` | Interogări simple: SELECT | [07-interogari-select](docs/07-interogari-select.md) | publicată |
 | `etapa-08` | Interogări pe mai multe tabele: JOIN | – | urmează |
 | `etapa-09` | Agregarea datelor de măsurare | – | urmează |
 | `etapa-10` | Subinterogări, CTE și view-uri | – | urmează |
