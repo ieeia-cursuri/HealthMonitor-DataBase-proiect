@@ -19,7 +19,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - [x] `etapa-11` – Funcții fereastră: `sql/interogari/11_ferestre.sql`
 - [x] `etapa-12` – PL/pgSQL: `sql/05_plpgsql.sql`
 - [x] `etapa-13` – Performanță și securitate: `sql/06_roles.sql`, `sql/07_indexuri.sql`
-- [ ] `etapa-14` – Predarea proiectului
+- [x] `etapa-14` – Predarea proiectului
 
 ## Decizii (2026-12-10)
 
@@ -42,3 +42,4 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - Lucrarea 10: fișierul de interogări se numește `sql/interogari/10_subinterogari.sql`, ca în temă. `sql/04_views.sql` conține, pe lângă cele trei view-uri din Anexa A.5, `v_fisa_pacient` și view-ul materializat `mv_statistici_zilnice`, ca exemplul să acopere toată tema.
 - Lucrarea 12: `sql/05_plpgsql.sql` conține Anexa A.6, alarmele pentru măsurătorile deja generate (secțiunea 12.4 din îndrumar) și partea comună a soluției E.12: audit, `sp_confirma_alarma`, `fn_tensiune_text`. Cheia tabelului de audit are nume explicit (`pk_audit_pacienti`), cerut de testul lucrării 4. Testul `tests/general/05_date.sql` nu mai cere date în tabelele `audit_%`.
 - Lucrarea 13: `sql/06_roles.sql` adaugă la Anexa A.7 `GRANT INSERT ON alarme, audit_pacienti`, pentru că triggerele scriu cu drepturile aplicației. Fără el, o valoare anormală trimisă de `hm_app` ar eșua. Volumul mare și planurile sunt în `sql/performanta/` (neexecutate de runner). Parolele din Anexa A.7 au rămas, ca în `docker-compose.yml`, doar pentru laboratorul local; lecția explică `\password`. `roluri.sql` (backup-ul utilizatorilor) este în `.gitignore`.
+- Lucrarea 14: bucla din îndrumar (`for f in sql/0*.sql`) ar rula și fișierele demonstrative `*_teste_*.sql`, care conțin erori intenționate. Lecția o corectează și adaugă `scripts/reconstruieste.ps1`. `Get-Content fisier.sql | docker exec -i …` din Windows PowerShell 5.1 strică non-ASCII (`°C` devine `Â°C`). Lecția 14 avertizează, iar scriptul de reconstrucție folosește `docker cp` + `psql -f`.

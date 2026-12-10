@@ -31,7 +31,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-11` | Funcții fereastră pentru serii de timp | [11-functii-fereastra](docs/11-functii-fereastra.md) | publicată |
 | `etapa-12` | Funcții, proceduri și triggere (PL/pgSQL) | [12-plpgsql](docs/12-plpgsql.md) | publicată |
 | `etapa-13` | Performanță, tranzacții și securitate | [13-performanta-securitate](docs/13-performanta-securitate.md) | publicată |
-| `etapa-14` | Predarea proiectului | – | urmează |
+| `etapa-14` | Predarea proiectului | [14-predarea-proiectului](docs/14-predarea-proiectului.md) | publicată |
 
 ## Ce trebuie instalat
 
@@ -79,9 +79,19 @@ sql/         scripturile SQL, rulate în ordinea numerelor
 data/        fișierele CSV pentru import
 tests/       testele automate și serverul de test
 solutii/E3/  soluțiile temelor pe varianta de exemplu A + E3
-scripts/     generarea documentului Word (pandoc)
+scripts/     reconstruirea bazei; generarea documentului Word (pandoc)
 word/        documentul Word generat
 model/       modelul Word al îndrumarului (nu se modifică)
 ```
+
+## Reconstruiește baza de la zero
+
+Scriptul șterge baza serverului `hm-db` (inclusiv volumul cu date), o recreează și rulează în ordine scripturile `sql/NN_*.sql`, fără fișierele demonstrative `*_teste_*`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/reconstruieste.ps1
+```
+
+Detalii în [lecția 14](docs/14-predarea-proiectului.md).
 
 Documentul Word se regenerează cu `powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1`.
