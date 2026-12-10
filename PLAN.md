@@ -10,7 +10,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - [x] `etapa-02` – Cerințe și modelul E-A: `docs/cerinte.md`, `docs/model-ea.png`
 - [x] `etapa-03` – Normalizarea și schema logică: `docs/schema-logica.md`
 - [x] `etapa-04` – DDL: `sql/01_schema.sql` + testele constrângerilor
-- [ ] `etapa-05` – DML: `data/*.csv`, `sql/02_seed.sql`
+- [x] `etapa-05` – DML: `data/*.csv`, `sql/02_seed.sql`
 - [ ] `etapa-06` – Generatorul: `sql/03_generator.sql`
 - [ ] `etapa-07` – SELECT: `sql/interogari/07_select.sql`
 - [ ] `etapa-08` – JOIN: `sql/interogari/08_join.sql`
@@ -37,3 +37,4 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 
 - Lucrarea 1: `wsl –install` (cu liniuță lungă, copiată din Word) a devenit `wsl --install`. Calea `.wslconfig` a fost corectată în `C:\Users\<nume>\.wslconfig`.
 - Lucrarea 1: comenzile pentru primul commit sunt scrise pentru PowerShell (`mkdir sql, docs, data`, `Out-File`). Am adăugat explicația pentru `.gitkeep`.
+- Lucrarea 5: datele de referință din `sql/02_seed.sql` sunt cele din Anexa A, plus partea comună din soluția E.5: 5 pacienți importați din `data/pacienti.csv`, medicul Stoica Dana (fără pacienți) și 2 consultații recente. Astfel exemplul îndeplinește cerințele temei (10 pacienți, 5 consultații), iar testele generale trec și pe exemplu. Importul CSV numerotează rândurile (`nr serial`), ca pacienții 6–10 să aibă mereu aceiași identificatori.
