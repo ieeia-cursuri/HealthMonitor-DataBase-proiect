@@ -41,6 +41,12 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 try {
+    if (Test-Path docker-compose.yml) {
+        Write-Host "Fisierul docker-compose.yml:"
+        $err = & docker compose -f docker-compose.yml config -q 2>&1
+        if ($LASTEXITCODE -eq 0) { Write-Host "  [OK]   docker-compose.yml este valid" -ForegroundColor Green }
+        else { Write-Host "  [ESEC] docker-compose.yml: $err" -ForegroundColor Red; $esecuri++ }
+    }
     $scripturi = @(Get-ChildItem sql -Filter "*.sql" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^\d\d_" } | Sort-Object Name)
     foreach ($runda in 1, 2) {
         Write-Host "Scripturile din sql/ (rularea $runda din 2):"

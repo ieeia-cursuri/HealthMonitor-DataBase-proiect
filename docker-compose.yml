@@ -1,0 +1,20 @@
+# Serverul PostgreSQL al proiectului (Lucrarea 1).
+# Pornire: docker compose up -d     Oprire: docker compose stop
+services:
+  db:
+    image: postgres:18
+    container_name: hm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: healthmonitor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    command: ["postgres", "-c", "timezone=Europe/Bucharest"]
+    ports:
+      - "5432:5432"
+    volumes:
+      - hm-data:/var/lib/postgresql   # datele bazei (persista intre reporniri)
+      - ./data:/data:ro               # fisiere CSV pentru import
+
+volumes:
+  hm-data:

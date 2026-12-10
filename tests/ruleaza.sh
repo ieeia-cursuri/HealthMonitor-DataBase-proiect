@@ -46,6 +46,15 @@ if ! "${COMPOSE[@]}" up -d --wait >/dev/null 2>&1; then
   exit 1
 fi
 
+if [ -f docker-compose.yml ]; then
+  echo "Fisierul docker-compose.yml:"
+  if err=$(docker compose -f docker-compose.yml config -q 2>&1); then
+    echo "  [OK]   docker-compose.yml este valid"
+  else
+    echo "  [ESEC] docker-compose.yml: $err"; ESECURI=$((ESECURI + 1))
+  fi
+fi
+
 shopt -s nullglob
 SCRIPTURI=(sql/[0-9][0-9]_*.sql)
 for runda in 1 2; do

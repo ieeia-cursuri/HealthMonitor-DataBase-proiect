@@ -6,7 +6,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 ## Etapele
 
 - [x] `etapa-00` – Introducere: scheletul repo-ului, generatorul Word, rulatorul de teste, grila de evaluare
-- [ ] `etapa-01` – Mediul de lucru: `docker-compose.yml`, primul tabel
+- [x] `etapa-01` – Mediul de lucru: `docker-compose.yml`, instalarea, primul tabel
 - [ ] `etapa-02` – Cerințe și modelul E-A: `docs/cerinte.md`, `docs/model-ea.png`
 - [ ] `etapa-03` – Normalizarea și schema logică: `docs/schema-logica.md`
 - [ ] `etapa-04` – DDL: `sql/01_schema.sql` + testele constrângerilor
@@ -32,3 +32,8 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 7. **Casetele din lecții** folosesc sintaxa GitHub: `[!NOTE]` = Observație, `[!WARNING]` = Atenție, `[!TIP]` = Temă pe proiectul propriu, `[!IMPORTANT]` = Livrabil. Pe GitHub apar colorate, iar în Word devin casetele din model.
 8. **Testele** sunt SQL simplu (`DO` + `ASSERT`), fără extensii. Rulează într-un container separat `hm-test` (tmpfs, fără porturi): scripturile de două ori, apoi interogările, apoi testele. Sunt două grupe: `tests/general/` (orice variantă) și `tests/referinta/` (exemplul cardiac). GitHub Actions rulează aceleași teste la fiecare push.
 9. **Scripturile de referință** sunt cele din Anexa A, împărțite pe lucrări. Datele din îndrumar (dispozitive instalate în 09.2027 și altele) se păstrează așa cum sunt.
+
+## Corecturi față de îndrumarul original
+
+- Lucrarea 1: `wsl –install` (cu liniuță lungă, copiată din Word) a devenit `wsl --install`. Calea `.wslconfig` a fost corectată în `C:\Users\<nume>\.wslconfig`.
+- Lucrarea 1: comenzile pentru primul commit sunt scrise pentru PowerShell (`mkdir sql, docs, data`, `Out-File`). Am adăugat explicația pentru `.gitkeep`.
