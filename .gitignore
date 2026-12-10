@@ -1,0 +1,10 @@
+# fisiere temporare Word (cand documentul este deschis)
+~$*.docx
+# backup-uri locale ale bazei (lucrarea 13)
+*.dump
+backup/
+# editoare si sistem
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

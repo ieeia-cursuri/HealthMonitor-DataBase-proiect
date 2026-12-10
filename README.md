@@ -1,0 +1,87 @@
+# Proiectul HealthMonitor DB
+
+**Baze de date relaționale – proiect practic în 14 lucrări.**
+Baza de date a unui sistem de monitorizare la distanță a pacienților, construită pas cu pas în PostgreSQL 18.
+
+Acest repository este **soluția de referință** pe exemplul din lecții (profilul cardiac). Fiecare lucrare are o etapă, adică un tag `etapa-NN`. Un tag conține proiectul exact în starea de la sfârșitul lucrării. Pentru fiecare etapă găsești:
+
+- **lecția**, cu teoria și partea practică puse în paralel (`docs/NN-*.md`);
+- **codul**: scripturile SQL și fișierele de date;
+- **testele** automate ale etapei;
+- **documentul Word** al îndrumarului, atașat release-ului;
+- **soluția temei** pe varianta de exemplu A + E3 (`solutii/E3/`).
+
+Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
+
+## Cuprinsul etapelor
+
+| Etapa | Lucrarea | Lecția | Stare |
+|----|----|----|----|
+| `etapa-00` | Introducere: scenariul, variantele, evaluarea | [00-introducere](docs/00-introducere.md) | publicată |
+| `etapa-01` | Mediul de lucru (Docker, PostgreSQL, DBeaver, Git) | – | urmează |
+| `etapa-02` | Analiza cerințelor și modelul entitate-asociere | – | urmează |
+| `etapa-03` | Normalizarea și schema logică | – | urmează |
+| `etapa-04` | Crearea tabelelor și constrângeri (DDL) | – | urmează |
+| `etapa-05` | Popularea bazei de date (DML) | – | urmează |
+| `etapa-06` | Generarea măsurătorilor simulate | – | urmează |
+| `etapa-07` | Interogări simple: SELECT | – | urmează |
+| `etapa-08` | Interogări pe mai multe tabele: JOIN | – | urmează |
+| `etapa-09` | Agregarea datelor de măsurare | – | urmează |
+| `etapa-10` | Subinterogări, CTE și view-uri | – | urmează |
+| `etapa-11` | Funcții fereastră pentru serii de timp | – | urmează |
+| `etapa-12` | Funcții, proceduri și triggere (PL/pgSQL) | – | urmează |
+| `etapa-13` | Performanță, tranzacții și securitate | – | urmează |
+| `etapa-14` | Predarea proiectului | – | urmează |
+
+## Ce trebuie instalat
+
+| Program | Pentru ce | Când |
+|----|----|----|
+| [Git](https://git-scm.com/downloads) | descărcarea etapelor, versionarea proiectului tău | de la început |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | serverul PostgreSQL 18 și testele | Lucrarea 1 |
+| [DBeaver Community](https://dbeaver.io/download/) | editorul SQL | Lucrarea 1 |
+| [pandoc](https://pandoc.org/installing.html) | doar pentru a regenera documentul Word (nu este necesar studenților) | opțional |
+
+Pașii detaliați de instalare sunt în Lucrarea 1.
+
+## Cum folosești o etapă
+
+```powershell
+git clone https://github.com/ieeia-cursuri/HealthMonitor-DataBase-proiect
+cd HealthMonitor-DataBase-proiect
+git switch --detach etapa-00          # proiectul la sfarsitul etapei alese
+```
+
+Fără Git: pagina [Releases](https://github.com/ieeia-cursuri/HealthMonitor-DataBase-proiect/releases) → etapa dorită → *Source code (zip)* și documentul Word.
+
+Vrei să rezolvi singur etapa următoare și să compari apoi cu soluția?
+
+```powershell
+git switch -c incercarea-mea etapa-00   # pornesti de la etapa 0
+git diff etapa-00 etapa-01              # dupa ce ai lucrat: ce contine solutia etapei 1
+```
+
+## Testele
+
+Testele pornesc un server PostgreSQL separat și gol, în Docker. Pe acest server rulează scripturile din `sql/` de două ori, apoi interogările și testele. Ai nevoie doar de Docker Desktop pornit.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
+```
+
+Pe Linux/macOS sau în Git Bash: `bash tests/ruleaza.sh`. Opțiunea `-DoarGeneral` (`--doar-general`) rulează doar testele valabile pentru orice variantă. Pe acestea le poți folosi și în proiectul tău. Detalii în [lecția 0, secțiunea 0.9](docs/00-introducere.md#09-testele-automate).
+
+## Structura
+
+```
+docs/        lecțiile (câte una pe etapă) și documentele proiectului
+sql/         scripturile SQL, rulate în ordinea numerelor
+data/        fișierele CSV pentru import
+tests/       testele automate și serverul de test
+solutii/E3/  soluțiile temelor pe varianta de exemplu A + E3
+scripts/     generarea documentului Word (pandoc)
+word/        documentul Word generat
+model/       modelul Word al îndrumarului (nu se modifică)
+```
+
+Documentul Word se regenerează cu `powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1`.

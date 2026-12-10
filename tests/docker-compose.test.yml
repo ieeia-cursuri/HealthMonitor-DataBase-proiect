@@ -1,0 +1,22 @@
+# Server PostgreSQL separat, folosit DOAR de teste (containerul hm-test).
+# Nu publica niciun port si tine datele in memorie (tmpfs): la fiecare rulare
+# a testelor baza porneste goala, iar baza voastra de lucru (hm-db) nu este atinsa.
+services:
+  db:
+    image: postgres:18
+    container_name: hm-test
+    environment:
+      POSTGRES_DB: healthmonitor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    command: ["postgres", "-c", "timezone=Europe/Bucharest"]
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ..:/proiect:ro      # tot proiectul, doar pentru citire (scripturi si teste)
+      - ../data:/data:ro    # fisierele CSV, la aceeasi cale ca in docker-compose.yml
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d healthmonitor"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
