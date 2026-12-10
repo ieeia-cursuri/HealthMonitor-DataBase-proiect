@@ -29,7 +29,7 @@ Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 | `etapa-09` | Agregarea datelor de măsurare | [09-agregare](docs/09-agregare.md) | publicată |
 | `etapa-10` | Subinterogări, CTE și view-uri | [10-subinterogari-cte-views](docs/10-subinterogari-cte-views.md) | publicată |
 | `etapa-11` | Funcții fereastră pentru serii de timp | [11-functii-fereastra](docs/11-functii-fereastra.md) | publicată |
-| `etapa-12` | Funcții, proceduri și triggere (PL/pgSQL) | – | urmează |
+| `etapa-12` | Funcții, proceduri și triggere (PL/pgSQL) | [12-plpgsql](docs/12-plpgsql.md) | publicată |
 | `etapa-13` | Performanță, tranzacții și securitate | – | urmează |
 | `etapa-14` | Predarea proiectului | – | urmează |
 

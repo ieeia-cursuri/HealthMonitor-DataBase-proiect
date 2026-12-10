@@ -17,7 +17,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - [x] `etapa-09` – Agregare: `sql/interogari/09_agregare.sql`
 - [x] `etapa-10` – Subinterogări, CTE, view-uri: `sql/04_views.sql`, `sql/interogari/10_cte_view.sql`
 - [x] `etapa-11` – Funcții fereastră: `sql/interogari/11_ferestre.sql`
-- [ ] `etapa-12` – PL/pgSQL: `sql/05_plpgsql.sql`
+- [x] `etapa-12` – PL/pgSQL: `sql/05_plpgsql.sql`
 - [ ] `etapa-13` – Performanță și securitate: `sql/06_roles.sql`, `sql/07_indexuri.sql`
 - [ ] `etapa-14` – Predarea proiectului
 

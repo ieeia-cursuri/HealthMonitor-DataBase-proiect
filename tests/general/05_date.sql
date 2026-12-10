@@ -27,6 +27,7 @@ BEGIN
     FOR t IN SELECT table_name FROM information_schema.tables
              WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
                AND table_name NOT IN ('masuratori', 'alarme')
+               AND table_name NOT LIKE 'audit\_%'      -- tabelele de audit (lucrarea 12) pornesc goale
     LOOP
         EXECUTE format('SELECT count(*) FROM %I', t.table_name) INTO n;
         ASSERT n > 0, format('Tabelul %s nu are date in 02_seed.sql', t.table_name);
