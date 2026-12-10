@@ -11,7 +11,7 @@ Etapa `etapa-NN` corespunde Lucrării N. `etapa-00` este Introducerea.
 - [x] `etapa-03` – Normalizarea și schema logică: `docs/schema-logica.md`
 - [x] `etapa-04` – DDL: `sql/01_schema.sql` + testele constrângerilor
 - [x] `etapa-05` – DML: `data/*.csv`, `sql/02_seed.sql`
-- [ ] `etapa-06` – Generatorul: `sql/03_generator.sql`
+- [x] `etapa-06` – Generatorul: `sql/03_generator.sql`
 - [ ] `etapa-07` – SELECT: `sql/interogari/07_select.sql`
 - [ ] `etapa-08` – JOIN: `sql/interogari/08_join.sql`
 - [ ] `etapa-09` – Agregare: `sql/interogari/09_agregare.sql`
