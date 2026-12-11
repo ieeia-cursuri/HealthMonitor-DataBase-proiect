@@ -2,7 +2,7 @@
 
 ## 0.1 Obiectivul etapei
 
-Afli ce construim în acest proiect: baza de date a unui sistem de **monitorizare la distanță a pacienților**, numit **HealthMonitor DB**. Afli și cum este organizat proiectul și ce variantă primești. Înveți să folosești repository-ul de pe GitHub: cum alegi o etapă, cum o descarci și cum îi rulezi testele.
+Afli ce construim în acest proiect: baza de date a unui sistem de **monitorizare la distanță a pacienților**, numit **HealthMonitor DB**. Afli și cum este organizat proiectul și ce variantă primești. Înveți să folosești repository-ul de pe GitHub: cum alegi o etapă, cum o descarci, cum lucrezi pe o ramură proprie fără să-ți pierzi munca și cum îi rulezi testele.
 
 ## 0.2 Ce trebuie să știi dinainte
 
@@ -80,7 +80,7 @@ HealthMonitor-DataBase-proiect/
 │   ├── 06_roles.sql          utilizatori și drepturi (lucrarea 13)
 │   ├── 07_indexuri.sql       indexuri (lucrarea 13)
 │   └── interogari/           câte un fișier pentru lucrările 7–11
-├── tests/                    testele automate (vezi 0.9)
+├── tests/                    testele automate (vezi 0.10)
 ├── solutii/E3/               soluțiile temelor pe varianta de exemplu A + E3
 ├── scripts/                  generarea documentului Word
 ├── word/                     documentul Word generat
@@ -135,7 +135,7 @@ Fiecare lucrare are un tag: `etapa-00` (introducerea), `etapa-01` … `etapa-14`
 
 1. descărca codul: pagina **Releases** → `etapa-NN` → *Source code (zip)*;
 2. citi lecția: `docs/NN-<subiect>.md` (direct pe GitHub) sau documentul Word atașat release-ului;
-3. rula scripturile și testele etapei (secțiunea 0.9);
+3. rula scripturile și testele etapei (secțiunea 0.10);
 4. lucra singur la etapa următoare și compara apoi cu soluția.
 
 Cu Git, aceleași lucruri arată așa:
@@ -152,9 +152,282 @@ git diff etapa-04 etapa-05                # ce s-a schimbat in lucrarea 5
 
 ### Rezultat
 
-`git tag` afișează toate etapele publicate. `git log --oneline` arată câte un commit pe etapă, cu titlul `Etapa N: <titlu>`.
+`git tag` afișează toate etapele publicate. `git log --oneline` arată câte un commit pe etapă, cu titlul `Etapa N: <titlu>`. Ce înseamnă comenzile de mai sus și cum îți salvezi munca afli în secțiunea următoare, 0.9.
 
-## 0.9 Testele automate
+## 0.9 Cum lucrezi cu etapele și cum îți salvezi munca
+
+Dacă folosești Git pentru prima dată, citește această secțiune înainte de Lucrarea 1. Ea răspunde la trei întrebări: cum ajungi la codul unei etape, cum scrii cod propriu fără să-l pierzi și cum îți compari rezultatul cu soluția.
+
+### Fără Git: citești, descarci, compari
+
+Poți urma proiectul și fără să scrii nicio comandă Git:
+
+- **Lecțiile** se citesc direct pe GitHub, în folderul `docs/` al repository-ului [ieeia-cursuri/HealthMonitor-DataBase-proiect](https://github.com/ieeia-cursuri/HealthMonitor-DataBase-proiect), sau pe site-ul proiectului, https://ieeia-cursuri.github.io/HealthMonitor-DataBase-proiect/.
+- **Codul unei etape** se descarcă din pagina **Releases** a repository-ului: alegi etapa (de exemplu `etapa-05`), apoi **Source code (zip)**. În aceeași pagină găsești și documentul Word al îndrumarului, așa cum era la acea etapă.
+- **Diferențele dintre două etape** se văd în browser. De exemplu, tot ce s-a schimbat de la lucrarea 4 la lucrarea 5: https://github.com/ieeia-cursuri/HealthMonitor-DataBase-proiect/compare/etapa-04...etapa-05. Schimbi numerele din adresă pentru alte etape.
+- **Pentru rulare** ai nevoie de Docker Desktop: serverul PostgreSQL pornește cu `docker compose up -d` (din Lucrarea 1), iar testele cu scriptul din secțiunea 0.10. Scripturile SQL le scrii și le rulezi în DBeaver (sau în psql).
+
+Când scrii cod propriu, Git devine util: îți păstrează fiecare variantă și îți arată exact prin ce diferă munca ta de soluție.
+
+### Patru noțiuni: commit, tag, ramură, HEAD
+
+#### Teorie
+
+- **Commit** – o „fotografie” a tuturor fișierelor proiectului la un moment dat, cu un mesaj care spune ce s-a schimbat. Commit-urile se înșiră unul după altul și formează **istoricul**. Fiecare are un cod unic, de exemplu `24e653e`.
+- **Tag** (etichetă) – un **semn de carte fix**, pus pe un commit. `etapa-05` arată mereu același commit: proiectul de la sfârșitul lucrării 5. Tag-urile proiectului nu se mută niciodată.
+- **Ramură** (*branch*) – un **semn de carte care avansează**. Când faci un commit pe o ramură, ramura se mută singură pe commit-ul nou. Ramura principală se numește `main` și conține ultima versiune.
+- **HEAD** – înseamnă **„tu ești aici”**: commit-ul ale cărui fișiere le vezi acum în folder. De obicei, HEAD arată spre o ramură și, prin ea, spre ultimul ei commit.
+
+#### În proiect
+
+Istoricul acestui repository, simplificat. Fiecare `o` este un commit:
+
+```
+  etapa-00   etapa-01   ...   etapa-04   etapa-05          etapa-14
+     |          |                |          |                 |
+     o----------o---- ... -------o----------o---- ... --------o  <- main  <- HEAD
+```
+
+Fiecare tag arată spre commit-ul de la sfârșitul unei lucrări. `main` arată spre ultimul commit. După `git clone`, HEAD arată spre `main`, deci în folder vezi ultima versiune a proiectului.
+
+#### Rezultat
+
+`git log --oneline --decorate` afișează istoricul, cu tag-urile și ramurile fiecărui commit. De exemplu, lucrările 4 și 5:
+
+```
+9e1a32e (tag: etapa-05) Etapa 5: Popularea bazei de date (DML)
+24e653e (tag: etapa-04) Etapa 4: Crearea tabelelor și constrângeri (DDL)
+```
+
+### Starea „detached HEAD” și ramura proprie
+
+#### Teorie
+
+`git checkout etapa-04` mută HEAD pe commit-ul etichetat `etapa-04`, iar fișierele din folder devin cele de la sfârșitul lucrării 4. Un tag nu avansează, deci HEAD nu mai stă pe o ramură, ci direct pe un commit. Git numește această stare **detached HEAD** („HEAD desprins”):
+
+```
+  etapa-00   ...   etapa-04   etapa-05          etapa-14
+     |                |          |                 |
+     o---- ... -------o----------o---- ... --------o  <- main
+                      ^
+                     HEAD
+```
+
+Ca să privești codul unei etape sau să-i rulezi testele, starea aceasta e perfectă (de aceea secțiunea 0.12 folosește `git switch --detach etapa-00`). Problema apare dacă scrii cod și faci commit-uri în ea. Commit-urile noi (`A`, `B`) pornesc din `etapa-04`, dar **nicio ramură nu le ține minte**: doar HEAD arată spre ele.
+
+```
+                  etapa-04
+                      |
+     o---- ... -------o----------o---- ... --------o  <- main
+                       \
+                        A----B  <- HEAD  (nicio ramură nu le ține minte)
+```
+
+După `git switch main`, HEAD pleacă spre `main`, iar `A` și `B` rămân fără niciun nume. Nu le mai vezi în `git log`, iar Git le șterge singur după o vreme. Git te avertizează, dar avertismentul se trece ușor cu vederea.
+
+#### În proiect
+
+Soluția este să creezi o ramură proprie chiar de la început, într-un singur pas:
+
+```powershell
+git switch -c incercarea-mea etapa-04
+```
+
+`switch -c` (*create*) creează ramura `incercarea-mea` pe commit-ul `etapa-04` și te mută pe ea. Fișierele din folder sunt cele de la sfârșitul lucrării 4, ca după `checkout`, dar acum lucrezi pe o ramură. Fiecare commit nou o face să avanseze:
+
+```
+                  etapa-04
+                      |
+     o---- ... -------o----------o---- ... --------o  <- main
+                       \
+                        A----B  <- incercarea-mea  <- HEAD
+```
+
+> [!NOTE]
+> **Regula de reținut**
+>
+> **Tag-ul e pentru privit, ramura e pentru lucrat.**
+
+#### Rezultat
+
+Mesajul afișat de `git checkout etapa-04` (Git 2.51), în care Git însuși recomandă `git switch -c`:
+
+```
+Note: switching to 'etapa-04'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+...
+HEAD is now at 24e653e Etapa 4: Crearea tabelelor și constrângeri (DDL)
+```
+
+Avertismentul care apare dacă ai făcut totuși un commit în starea *detached HEAD* și pleci spre `main`:
+
+```
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  db7d492 Incercarea mea
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> db7d492
+```
+
+Dacă vezi acest mesaj, munca nu e încă pierdută: rulează imediat comanda propusă, cu un nume de ramură (`git branch salvare db7d492`, cu codul din mesajul tău). Iar cu ramura creată de la început:
+
+```
+PS> git switch -c incercarea-mea etapa-04
+Switched to a new branch 'incercarea-mea'
+```
+
+### Cum îți salvezi munca: trei niveluri
+
+#### Teorie
+
+Munca ta poate fi salvată în trei locuri, fiecare mai sigur decât cel dinainte:
+
+| Nivel | Ce faci | Unde ajunge munca | Te apără de |
+|---|---|---|---|
+| 1. Fișierul | **Ctrl+S** în editor sau în DBeaver | pe disc | închiderea editorului |
+| 2. Istoricul local | `git add` + `git commit` | în istoricul Git din folderul proiectului | o modificare greșită: te întorci la orice commit |
+| 3. Copia online | `git push` | pe GitHub (sau GitLab), în contul tău | pierderea sau schimbarea calculatorului |
+
+În acest proiect lucrezi în **două** repository-uri: acesta, al exemplului cardiac, pe care îl parcurgi și îl compari pe ramura `incercarea-mea`, și **repository-ul proiectului tău** (pe varianta ta), creat în Lucrarea 1. Ce predai este al doilea.
+
+#### În proiect
+
+**Nivelul 2: commit-ul.** Trei comenzi, pe ramura ta (sau în repository-ul proiectului tău):
+
+```powershell
+git status
+git add .
+git commit -m "Lucrarea 5: datele de referinta"
+```
+
+- `git status` arată ce s-a schimbat de la ultimul commit: fișierele modificate și fișierele noi (*untracked*, pe care Git nu le urmărește încă).
+- `git add .` pregătește toate schimbările din folderul curent (punctul) pentru commit.
+- `git commit -m "..."` face „fotografia”, cu un mesaj scurt despre ce ai lucrat.
+
+> [!NOTE]
+> **Sfat**
+>
+> Fă commit-uri dese, ca niște puncte de salvare dintr-un joc. De fiecare dată când ceva merge (un script rulează fără erori, un test trece), fă un commit. Dacă după aceea strici ceva, te întorci la ultimul punct bun.
+
+**Nivelul 3: copia online a proiectului tău.** În Lucrarea 1 creezi pe GitHub (sau GitLab) un repository privat pentru proiect și faci primul commit pe calculator. Le legi o singură dată, cu comenzile pe care ți le arată chiar pagina repository-ului gol (`numele-tau` este numele contului tău, iar `healthmonitor-db` numele ales pentru repository):
+
+```powershell
+git remote add origin https://github.com/numele-tau/healthmonitor-db.git
+git branch -M main
+git push -u origin main
+```
+
+`git remote add` ține minte adresa repository-ului online sub numele `origin`. `git branch -M main` dă ramurii numele `main` (unele versiuni de Git o numesc `master`). `-u` (*upstream*) ține minte legătura dintre ramura `main` și copia ei online; după aceea, un simplu `git push` e suficient. La primul push, Git îți cere să te autentifici, într-o fereastră a browserului.
+
+**Rutina zilnică**, după ce ai lucrat la proiect:
+
+```powershell
+git add .
+git commit -m "ce am lucrat azi"
+git push
+```
+
+Commit-urile trimise așa sunt livrabilele verificate la începutul fiecărei lucrări (secțiunea 0.11).
+
+**Încercările pe exemplul cardiac.** În repository-ul acesta nu poți face `git push`: se poate doar citi. Dacă vrei să păstrezi online și ramura `incercarea-mea`, îți faci o copie a lui pe GitHub, numită **fork**: butonul **Fork** (sus, în dreapta), apoi **Create fork**. Pe GitHub apare `numele-tau/HealthMonitor-DataBase-proiect` (public, ca originalul). Îl adaugi ca a doua adresă, cu numele `al-meu`, și trimiți ramura:
+
+```powershell
+git remote add al-meu https://github.com/numele-tau/HealthMonitor-DataBase-proiect.git
+git push -u al-meu incercarea-mea
+```
+
+`origin` rămâne adresa proiectului de referință, de unde primești etapele; `al-meu` este copia ta.
+
+#### Rezultat
+
+`git status` pe ramura `incercarea-mea`, după ce ai scris `sql/02_seed.sql` (lucrarea 5):
+
+```
+On branch incercarea-mea
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	sql/02_seed.sql
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+Commit-ul:
+
+```
+[incercarea-mea fe5f36f] Lucrarea 5: datele de referinta
+ 1 file changed, 73 insertions(+)
+ create mode 100644 sql/02_seed.sql
+```
+
+La primul `git push -u origin main`, ultimul rând confirmă legătura: `branch 'main' set up to track 'origin/main'.`
+
+### Compară-te cu soluția
+
+#### În proiect
+
+Fiecare lucrare are două soluții:
+
+- partea **ghidată** (exemplul cardiac) este tag-ul lucrării: soluția lucrării 5 este `etapa-05`;
+- **tema pe proiectul propriu** are o soluție model pe varianta de exemplu A + E3, în [solutii/E3/](../solutii/E3/) (de exemplu `solutii/E3/05-popularea-bazei.md`). Varianta ta e alta, deci o citești ca exemplu, nu o compari linie cu linie.
+
+Ai pornit de la `etapa-04` și ai refăcut singur partea ghidată a lucrării 5, pe ramura `incercarea-mea`:
+
+```powershell
+git diff etapa-05
+git diff --stat etapa-05 -- sql data
+```
+
+- `git diff etapa-05` arată, rând cu rând, prin ce diferă fișierele tale de soluția lucrării 5. Rândurile cu `-` sunt în soluție și lipsesc la tine; rândurile cu `+` sunt la tine și nu sunt în soluție. Ieșirea lungă se parcurge cu săgețile; ieși cu tasta `q`.
+- Diferă și lecțiile, testele și documentul Word, pentru că ele vin odată cu etapa. Ca să vezi doar scripturile și datele, pui după `--` folderele care te interesează. `--stat` afișează doar lista fișierelor și numărul de rânduri diferite.
+
+Pentru proiectul tău (alt repository, cu alt istoric), comparația cu Git nu are sens; acolo te verifici cu testele `tests/general/`, valabile pentru orice variantă (secțiunea 0.10).
+
+Ca să te muți între versiuni, schimbi ramura:
+
+```powershell
+git switch main
+git switch incercarea-mea
+```
+
+`git switch main` aduce în folder ultima versiune a proiectului de referință, iar `git switch incercarea-mea` te întoarce la munca ta. Fă întâi commit: dacă ai modificări nesalvate în Git într-un fișier care diferă între ramuri, schimbarea se oprește cu eroarea `Your local changes to the following files would be overwritten by checkout`.
+
+#### Rezultat
+
+`git diff --stat etapa-05 -- sql data`, după ce ai scris `sql/02_seed.sql`, dar nu și fișierul de import:
+
+```
+ data/.gitkeep     | 0
+ data/pacienti.csv | 6 ------
+ 2 files changed, 6 deletions(-)
+```
+
+`sql/02_seed.sql` nu apare în listă: este identic cu soluția. Mai ai de pregătit fișierul CSV `data/pacienti.csv`.
+
+### Varianta fără linie de comandă
+
+Aceiași pași se pot face și cu butoane:
+
+- **GitHub Desktop** (https://desktop.github.com): *Clone repository*, *Current branch → New branch*, *Commit to incercarea-mea*, apoi *Publish branch* (prima dată) și *Push*. Pentru proiectul tău: *Add an Existing Repository* (folderul din Lucrarea 1), apoi *Publish repository*, cu opțiunea *Keep this code private*.
+- **Panoul Source Control din VS Code** (iconița cu ramificații din bara din stânga): lista fișierelor modificate, butonul **+** (echivalentul lui `git add`), câmpul pentru mesaj și butonul **Commit**, apoi **Publish Branch** prima dată și **Sync Changes** după aceea (trimite commit-urile noi, ca `git push`). Numele ramurii apare în colțul din stânga jos; un clic pe el te lasă să creezi o ramură sau să schimbi ramura.
+
+> [!NOTE]
+> **Observație: unde rulezi comenzile git**
+>
+> Pe Windows, comenzile `git` din această secțiune merg la fel în PowerShell și în **Git Bash**, terminalul instalat odată cu Git (clic dreapta în folder → *Open Git Bash here*). În Git Bash, testele se rulează cu `bash tests/ruleaza.sh`.
+
+## 0.10 Testele automate
 
 ### Teorie
 
@@ -210,7 +483,7 @@ TOATE TESTELE AU TRECUT.
 
 La prima rulare, Docker descarcă imaginea `postgres:18` (aproximativ 150 MB), așa că durează mai mult.
 
-## 0.10 Desfășurare și evaluare
+## 0.11 Desfășurare și evaluare
 
 - La începutul fiecărei lucrări se verifică livrabilul lucrării anterioare: un commit în repository-ul tău.
 - Fiecare lucrare are o parte **ghidată**, în care parcurgi exemplul cardiac, și o **temă pe proiectul propriu**. Tema se continuă acasă dacă nu se termină în laborator.
@@ -231,7 +504,7 @@ La prima rulare, Docker descarcă imaginea `postgres:18` (aproximativ 150 MB), a
 | Performanță și securitate | 13 | 5% | indexuri justificate prin măsurători; roluri cu drepturi minime; backup și restaurare |
 | Prezentare | 14 | 10% | claritatea explicațiilor; răspunsurile la întrebări; istoricul Git |
 
-## 0.11 Testează
+## 0.12 Testează
 
 Deocamdată nu ai Docker instalat, deci testele se rulează după Lucrarea 1. Dacă ai deja Docker:
 
@@ -242,7 +515,7 @@ git switch --detach etapa-00
 powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
 ```
 
-## 0.12 Lucrează singur
+## 0.13 Lucrează singur
 
 > [!TIP]
 > **Temă pe proiectul propriu**
@@ -254,7 +527,7 @@ powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
 
 Pornind de la `etapa-00`, următorul pas este Lucrarea 1: instalezi Docker Desktop și pornești serverul PostgreSQL. Verifici cu testele din `etapa-01`.
 
-## 0.13 Ce s-a schimbat
+## 0.14 Ce s-a schimbat
 
 Este prima etapă, deci nu există o etapă anterioară cu care să compari. Lista fișierelor adăugate:
 

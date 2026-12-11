@@ -10,7 +10,7 @@ Instalezi și verifici tot ce îți trebuie pentru proiect. Mai întâi serverul
 ## 1.2 Ce trebuie să știi dinainte
 
 - Scenariul proiectului și organizarea folderului: [Introducere](00-introducere.md), secțiunile 0.3 și 0.6.
-- Cum folosești etapele și testele din acest repository: [Introducere](00-introducere.md), secțiunile 0.8 și 0.9.
+- Cum folosești etapele și testele din acest repository: [Introducere](00-introducere.md), secțiunile 0.8–0.10.
 
 ## 1.3 Serverul și clientul
 

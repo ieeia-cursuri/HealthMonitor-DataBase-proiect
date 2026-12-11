@@ -71,7 +71,7 @@ Testele pornesc un server PostgreSQL separat și gol, în Docker. Pe acest serve
 powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
 ```
 
-Pe Linux/macOS sau în Git Bash: `bash tests/ruleaza.sh`. Opțiunea `-DoarGeneral` (`--doar-general`) rulează doar testele valabile pentru orice variantă. Pe acestea le poți folosi și în proiectul tău. Detalii în [lecția 0, secțiunea 0.9](docs/00-introducere.md#09-testele-automate).
+Pe Linux/macOS sau în Git Bash: `bash tests/ruleaza.sh`. Opțiunea `-DoarGeneral` (`--doar-general`) rulează doar testele valabile pentru orice variantă. Pe acestea le poți folosi și în proiectul tău. Detalii în [lecția 0, secțiunea 0.10](docs/00-introducere.md#010-testele-automate).
 
 ## Site-ul cursului
 
