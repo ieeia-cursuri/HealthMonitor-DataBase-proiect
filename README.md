@@ -13,6 +13,8 @@ Acest repository este **soluția de referință** pe exemplul din lecții (profi
 
 Toate cursurile: [github.com/ieeia-cursuri](https://github.com/ieeia-cursuri)
 
+📖 **Citește cursul online:** [ieeia-cursuri.github.io/HealthMonitor-DataBase-proiect](https://ieeia-cursuri.github.io/HealthMonitor-DataBase-proiect/) (lecțiile și soluțiile, cu căutare).
+
 ## Cuprinsul etapelor
 
 | Etapa | Lucrarea | Lecția | Stare |
@@ -70,6 +72,17 @@ powershell -ExecutionPolicy Bypass -File tests/ruleaza.ps1
 ```
 
 Pe Linux/macOS sau în Git Bash: `bash tests/ruleaza.sh`. Opțiunea `-DoarGeneral` (`--doar-general`) rulează doar testele valabile pentru orice variantă. Pe acestea le poți folosi și în proiectul tău. Detalii în [lecția 0, secțiunea 0.9](docs/00-introducere.md#09-testele-automate).
+
+## Site-ul cursului
+
+Lecțiile și soluțiile se pot citi și ca site: **[ieeia-cursuri.github.io/HealthMonitor-DataBase-proiect](https://ieeia-cursuri.github.io/HealthMonitor-DataBase-proiect/)**. Site-ul are meniu cu lucrările, căutare și, sub titlul fiecărei lecții, butoanele etapei: codul (zip), documentul Word, fișierele de pe GitHub, diferențele față de etapa anterioară și soluțiile. Arată conținutul ultimei etape (`main`); codul unei etape anume îl iei de la tag-ul ei.
+
+Site-ul se reconstruiește automat la fiecare push pe `main` (`.github/workflows/site.yml`), cu [MkDocs](https://www.mkdocs.org/) și tema Material, din aceleași fișiere `docs/*.md` și `solutii/` ca documentul Word. Ca să-l vezi local înainte de publicare (opțional, cere Python 3):
+
+```powershell
+pip install -r scripts/site-requirements.txt
+mkdocs serve        # apoi deschizi http://127.0.0.1:8000/HealthMonitor-DataBase-proiect/
+```
 
 ## Structura
 
