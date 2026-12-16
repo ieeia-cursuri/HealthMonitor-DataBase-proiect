@@ -2,7 +2,8 @@
 # repo-ul il ia din repo_url (mkdocs.yml).
 # Lectiile raman scrise pentru GitHub si pentru Word (docs/*.md); aici doar le adaptam pentru site:
 #   - pagina de start = README.md, cu legaturile rescrise;
-#   - solutiile (solutii/**/*.md), daca exista, devin pagini ale site-ului;
+#   - solutiile (solutii/**/*.md sau baza-si-teste/solutii/**/*.md), daca exista, devin pagini ale
+#     site-ului, cu adresa solutii/...;
 #   - legaturile spre fisiere care nu sunt pe site (sql/, src/, tests/ ...) duc la fisierul de pe GitHub;
 #   - casetele GitHub (> [!NOTE] + **Titlu**) devin casete MkDocs, cu aceleasi nume ca in Word;
 #   - <details><summary>Răspunsuri</summary> devine o caseta pliabila;
@@ -16,7 +17,10 @@ from mkdocs.structure.files import File
 from mkdocs.structure.nav import Link, Section
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS = "solutii"
+# solutiile: in solutii/ sau, la cursurile cu main doar cu aplicatia, in baza-si-teste/solutii/;
+# pe site au mereu adresa solutii/...
+SOLUTIONS = next((p for p in ("solutii", "baza-si-teste/solutii") if (ROOT / p).is_dir()), "solutii")
+SITE_SOLUTIONS = "solutii"
 
 # tipul casetei dupa titlul ingrosat de pe primul rand (partea dinainte de ":")
 TITLE_TYPES = {
@@ -66,7 +70,7 @@ def on_files(files, config):
     solutions = ROOT / SOLUTIONS
     if solutions.is_dir():
         for path in sorted(solutions.rglob("*.md")):
-            uri = path.relative_to(ROOT).as_posix()
+            uri = SITE_SOLUTIONS + "/" + path.relative_to(solutions).as_posix()
             files.append(File.generated(config, uri, abs_src_path=str(path)))
     files.append(File.generated(config, "assets/site.css",
                                 abs_src_path=str(ROOT / "scripts" / "site.css")))
@@ -81,7 +85,7 @@ def home_page(config):
 
 def on_nav(nav, config, files):
     # titlurile sectiunilor din foldere; se pot schimba din mkdocs.yml (extra: titluri_sectiuni)
-    titles = {SOLUTIONS: "Soluțiile exercițiilor"}
+    titles = {SITE_SOLUTIONS: "Soluțiile exercițiilor"}
     titles.update((config.get("extra") or {}).get("titluri_sectiuni") or {})
 
     def rename(items):
@@ -109,7 +113,10 @@ def on_page_markdown(markdown, page, config, files):
     src = page.file.src_uri
     if src == "index.md":
         return markdown
-    repo_path = src if src.startswith(SOLUTIONS + "/") else "docs/" + src
+    if src.startswith(SITE_SOLUTIONS + "/"):
+        repo_path = SOLUTIONS + src[len(SITE_SOLUTIONS):]
+    else:
+        repo_path = "docs/" + src
     text = without_code(markdown)
     if not page.meta.get("title") and not re.search(r"(?m)^# ", text):
         # pagina incepe cu un titlu de nivel 2 (ex. solutiile-anexa din Word): titlul ei in meniu
@@ -156,7 +163,9 @@ def rewrite_links(text, repo_path, site_path, config):
         if resolved.startswith("docs/"):
             site_target = resolved[len("docs/"):]
         elif resolved.startswith(SOLUTIONS + "/") and resolved.endswith(".md"):
-            site_target = resolved
+            site_target = SITE_SOLUTIONS + resolved[len(SOLUTIONS):]
+        elif resolved.startswith(SITE_SOLUTIONS + "/") and resolved.endswith(".md"):
+            site_target = resolved  # legatura scrisa spre solutii/, dupa adresa de pe site
         elif resolved == "README.md":
             site_target = "index.md"
         else:
@@ -280,7 +289,7 @@ def add_stage_buttons(markdown, nn, src, config):
         buttons.append(f"[:material-compare: Ce s-a schimbat]({repo}/compare/{prev}...{tag}){{ .md-button }}")
     solution = next(iter(sorted((ROOT / SOLUTIONS).rglob(src))), None) if (ROOT / SOLUTIONS).is_dir() else None
     if solution:
-        target = solution.relative_to(ROOT).as_posix()
+        target = SITE_SOLUTIONS + "/" + solution.relative_to(ROOT / SOLUTIONS).as_posix()
         buttons.append(f"[:material-check-circle: Soluțiile]({target}){{ .md-button }}")
     bar = ["", '<div class="etapa" markdown>', f"Etapa `{tag}`: " + " ".join(buttons), "</div>", ""]
 
