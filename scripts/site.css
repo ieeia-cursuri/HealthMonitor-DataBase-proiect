@@ -77,3 +77,28 @@
 
 /* diagramele ASCII si rezultatele late: derulare orizontala, fara rupere */
 .md-typeset pre > code { white-space: pre; }
+
+/* tema intunecata: text mai luminos, usor de citit pe ecranul negru
+   (tema lasa textul gri, la 82% opacitate; aici e aproape alb) */
+[data-md-color-scheme="slate"] {
+  --md-default-fg-color:          hsla(var(--md-hue), 15%, 96%, 0.96);
+  --md-default-fg-color--light:   hsla(var(--md-hue), 15%, 92%, 0.78);
+  --md-default-fg-color--lighter: hsla(var(--md-hue), 15%, 90%, 0.45);
+  --md-typeset-color:             var(--md-default-fg-color);
+  --md-code-fg-color:             hsla(var(--md-hue), 18%, 94%, 0.96);
+  --md-code-bg-color:             hsla(var(--md-hue), 15%, 10%, 1);
+}
+/* legaturile din text: tema le da culoarea dupa culoarea principala (de aici selectorul dublu) */
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-typeset-a-color:           #aab6ff;
+}
+/* titlul lectiei: tema il scrie subtire si gri */
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 400;
+}
+/* meniul: capitolul deschis si legatura de sub mouse, intr-un indigo deschis */
+[data-md-color-scheme="slate"] .md-nav__link--active,
+[data-md-color-scheme="slate"] .md-nav__link:is(:focus, :hover) {
+  color: #aab6ff;
+}
